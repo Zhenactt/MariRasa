@@ -1,0 +1,40 @@
+kind: wasmer.io/App.v0
+owner: andidermawan
+name: admin-marirasa
+package: .
+
+scaling:
+  mode: single_concurrency
+
+volumes:
+  - name: storage
+    mount: /app/storage
+
+env:
+  APP_NAME: "MariRasa"
+  APP_ENV: "production"
+  APP_KEY: "base64:d279fr/jdPfmKvfL5mt/xXS8kDKZ7qsCzezLjBx4SB0="
+  APP_DEBUG: "false"
+  APP_FORCE_HTTPS: "true"
+  # Opsional: isi dengan domain Wasmer Edge Anda jika ingin URL absolut tetap, misal:
+  # APP_URL: "https://admin-marirasa.wasmer.app"
+  LOG_CHANNEL: "stderr"
+  LOG_LEVEL: "warning"
+  DB_CONNECTION: "mysql"
+  PAYMENT_WEBHOOK_SECRET: "8b4948dcd3d26ee4d539f1f469d05882"
+  SESSION_DRIVER: "cookie"
+  SESSION_SECURE_COOKIE: "true"
+  CACHE_STORE: "file"
+  QUEUE_CONNECTION: "sync"
+  FILESYSTEM_DISK: "local"
+
+capabilities:
+  database:
+    engine: mysql
+  instaboot:
+    requests:
+      - path: /
+      - path: /up
+      - path: /admin/login
+  cdn_cache:
+    enabled: true
